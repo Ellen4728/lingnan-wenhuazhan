@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <title>欢迎来到岭南文化数字展</title>
+
+         <style>
+               * {
+                      margin: 0;
+                      padding: 0;
+                      box-sizing: border-box;
+                }
+             
+               body{
+                      margin:0;
+                      padding:0;
+                      width:100%;
+                      height:100vh;
+                      overflow:hidden;
+                      background-color:#fff5f5;
+                      font-family:"Microsoft YaHei",sans-serif;
+                      color:#333;
+                }
+                           
+               .info-box {
+                     position: absolute;
+                     top: auto;
+                     left: 5%;
+                     bottom:9%;
+                     width:30%;
+                     background:transparent;
+                     color: #665050;
+                     padding: 0;
+                     line-height: 1.3;
+                     font-size: 1.2rem;
+                     z-index: 3;
+                     box-shadow: none;
+                     font-style:italic;
+                }
+
+               #leafCanvas {
+                     position: fixed;
+                     top: 0;
+                     left: 0;
+                     width: 100%;
+                     height: 100%;
+                     z-index: 5; 
+                     pointer-events: none; 
+                }
+
+.poster{
+position:relative;
+width:100%;
+height:100vh;
+overflow:hidden;
+background-color:transparent;
+z-index:1;
+}
+
+.pink-panel{
+position:absolute;
+top:0;
+left:0;
+width:24%;
+height:100%;
+background-color:#eab8b8;
+z-index:1;
+}
+
+.title{
+position:absolute;
+top:8%;
+left:5%;
+width:55%;
+padding:0;
+text-align:left;
+z-index:3;
+}
+
+.title h1{
+margin:0;
+font-size:5rem;
+line-hright:1.2;
+letter-spacing:2px;
+color:#111;
+font-weight:bold;
+}
+
+.pink-title{
+position:absolute;
+top:8%;
+left:4%;
+width:36%;
+height:23%;
+background-color:#E85B55;
+z-index:2;
+}
+
+.topics{
+position:absolute;
+top:41%;
+left:9%;
+width:20%;
+z-index:3;
+font-size:1.5rem;
+line-height:1.6;
+color:#222;
+}
+                .flower-container{
+top:10%;
+                      flex:1;
+                      display:flex;
+                      justify-content:flex-end;
+                      align-items:center;
+                      position:relative;
+                      padding-bottom:20px;
+z-index:2;
+                 }
+
+                .flower-img{
+                      height:calc(100vh - 200px);
+                      width:auto;
+                      max-width:100%;
+                      object-fit:contain;
+                      display:block;
+                      transform:none;
+                      transition:none;
+                 }
+
+                .flower-container:hover .flower-img{
+                      transform:scale(1.02);
+                 }
+
+                area{
+                      cursor:pointer;
+                      outline:none;
+                 }
+
+.english{
+position:absolute;
+right:5%；
+bottom:3%;
+width:97%;
+text-align:right;
+font-family:Arial, sans-serif;
+font-size:1.1rem;
+font-style:italic;
+font-weight:bold;
+color:#886666;
+transform:translateY(120px);
+z-index:3;
+}
+               .info-popup {
+                      display: none;
+                      position: absolute;
+                      width: 300px;
+                      background: linear-gradient(
+                          to bottom,
+                          #ffffff 0%,
+                          #fffaf3 100%
+                      );
+                      border-radius: 14px;                      overflow: hidden;
+                      box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+                      z-index: 1000;
+                      pointer-events: none;
+                }
+ 
+               .popup-image {
+                      width: 100%;
+                      height: 165px;
+                      position: relative;
+                      overflow: hidden;
+                }
+
+               .popup-image img {
+                      width: 100%;
+                      height: 100%;
+
+                      object-fit: cover;
+                      display: block;
+
+                      -webkit-mask-image: linear-gradient(
+                           to bottom,
+                           black 45%,
+                           rgba(0,0,0,0.85) 65%,
+                           transparent 100%
+                      );
+
+                      mask-image: linear-gradient(
+                           to bottom,
+                           black 45%,
+                           rgba(0,0,0,0.85) 65%,
+                           transparent 100%
+                      );
+                }
+
+               .tooltip-content {
+                      position: relative;
+                      margin-top: -35px;
+                      padding: 8px 18px 20px;
+                      background: transparent;
+                }
+
+               .tooltip-content h3 {
+                      font-size: 19px;
+                      color: #8f4938;
+                      margin-bottom: 9px;
+                }
+
+               .tooltip-content p {
+                      font-size: 14px;
+                      line-height: 1.8;
+                      color: #666;
+                      margin: 0;
+                }
+       
+         </style>
+    
+    <meta name="AIGC" </head>
+
+<body>
+
+<canvas id="leafCanvas"></canvas>
+
+<main class="poster">
+
+<div class="pink-panel"></div>
+
+<header class="title">
+     <h1>欢迎来到<br>
+         岭南文化数字展</h1> 
+</header>
+
+<div class="topics">
+<p>·烟火气韵</p>
+<p>·匠心造物</p>
+<p>·南国红豆</p>
+<p>·居与城</p>
+</div>
+
+<div class="info-box">
+        总编辑：yc，层析液<br>
+        P1: yw²<br>
+        P2: 柯文茹，袁浩<br>
+        P3: 李松谚，叶馨<br>
+        P4: 谢萌<br>
+        版权归思政1组所有
+</div>
+
+<div class="pink-title">
+</div>
+
+<div class="flower-container" id="flowerArea">
+        <img src="flower.png" alt="木棉花" class="flower-img" usemap="#flowerMap">
+
+        <map name="flowerMap">
+               <area shape="circle" coords="380,170,115" href="page1.html" alt="烟火气韵味" id="area1">
+               <area shape="circle" coords="500,310,130" href="page2.html" alt="匠心造物" id="area2">
+               <area shape="circle" coords="200,500,130" href="page3.html" alt="南国红豆" id="area3">
+               <area shape="circle" coords="560,540,130" href="page4.html" alt="居与城" id="area4">
+        </map>
+</div>
+
+        <div class="info-popup" id="popup1">
+           <div class="popup-image">
+               <img src="介绍图1.jpg" alt="烟火气韵">
+           </div>
+                    <div class="tooltip-content">
+                        <h3>烟火气韵</h3>
+                        <p>穿街走巷，寻味市井，品最鲜活的岭南日常。</p>
+                    </div>
+        </div>
+
+        <div class="info-popup" id="popup2">
+           <div class="popup-image">
+               <img src="介绍图2.jpg" alt="匠心造物">
+           </div>
+                    <div class="tooltip-content">
+                        <h3>匠心造物</h3>
+                        <p>指尖流转，精雕细琢，唤千百年的非遗灵韵。</p>
+                    </div>
+        </div>
+
+        <div class="info-popup" id="popup3">
+           <div class="popup-image">
+               <img src="介绍图3.jpg" alt="南国红豆">
+           </div>
+                    <div class="tooltip-content">
+                        <h3>南国红豆</h3>
+                        <p>醒狮腾跃，水袖轻扬，赏刚柔并济的南国风华。</p>
+                    </div>
+        </div>
+
+        <div class="info-popup" id="popup4">
+           <div class="popup-image">
+               <img src="介绍图4.jpg" alt="居与城">
+           </div>
+                    <div class="tooltip-content">
+                        <h3>居与城</h3>
+                        <p>漫步骑楼，穿梭古巷，读时光流转的城市记忆。</p>
+                    </div>
+        </div>
+
+<p class="english">
+        Welcome to the Lingnan Culture Digital Exhibition!
+</p>
+
+</main>
+
+<script>
+    (function() {
+        const canvas = document.getElementById('leafCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        const leaves = [];
+        const LEAF_COUNT = 22; 
+        const COLORS = [
+            'rgba(160, 190, 150, 0.6)',  
+            'rgba(140, 175, 140, 0.5)', 
+            'rgba(180, 200, 170, 0.45)', 
+            'rgba(120, 160, 120, 0.4)',  
+            'rgba(200, 220, 190, 0.5)'   
+        ];
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+
+        class Leaf {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(init = false) {
+                this.x = width * (0.1 + Math.random() * 0.8);
+                this.y = height * (0.7 + Math.random() * 0.3);
+                
+                if (init) {
+                    this.x = width * (0.3 + Math.random() * 0.6);
+                    this.y = height * (0.3 + Math.random() * 0.6);
+                }
+
+                this.size = Math.random() * 25 + 15;
+                this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+                
+                this.vx = (Math.random() - 0.5) * 0.25;
+                this.vy = (Math.random() - 0.5) * 0.25;
+                
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotSpeed = (Math.random() - 0.5) * 0.003; 
+
+                this.baseAlpha = parseFloat(this.color.split(',')[3]); 
+                this.alpha = this.baseAlpha;
+                this.alphaSpeed = Math.random() * 0.01 + 0.005; 
+                this.alphaPhase = Math.random() * Math.PI * 2; 
+                
+                this.aspect = Math.random() * 0.5 + 0.6;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                const margin = 150;
+                const targetCenterX = width * 0.5;
+                const targetCenterY = height * 0.85;
+
+                if (this.x < 0 || this.x > width ||
+                    this.y < height * 0.7 ||this.y > height ) {
+                    this.x = width * (0.1 + Math.random() * 0.8);
+                    this.y = height * (0.7 + Math.random() * 0.3);
+                    this.vx = (Math.random() - 0.5) * 0.25;
+                    this.vy = (Math.random() - 0.5) * 0.25;
+                }
+
+                this.rotation += this.rotSpeed;
+
+                this.alphaPhase += this.alphaSpeed;
+                const minAlpha = 0.1;
+                const maxAlpha = this.baseAlpha + 0.2;
+                this.alpha = minAlpha + (Math.sin(this.alphaPhase) + 1) / 2 * (maxAlpha - minAlpha);
+            }
+
+            draw(ctx) {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+
+                ctx.globalAlpha = this.alpha;
+
+                 'rgba(r,g,b,a)'
+                const colorParts = this.color.match(/\d+/g);
+                if (colorParts) {
+                    const r = colorParts[0];
+                    const g = colorParts[1];
+                    const b = colorParts[2];
+                    ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+                } else {
+                    ctx.fillStyle = '#8ba88b'; 
+                }
+
+                const w = this.size * this.aspect * 1.2;
+                const h = this.size;
+
+                ctx.beginPath();
+                ctx.moveTo(0, -h * 0.7);  
+                ctx.bezierCurveTo(w * 0.7, -h * 0.3, w * 0.8, h * 0.3, 0, h * 0.7);
+                ctx.bezierCurveTo(-w * 0.8, h * 0.3, -w * 0.7, -h * 0.3, 0, -h * 0.7);
+                ctx.closePath();
+                ctx.fill();
+
+
+                ctx.restore();
+            }
+        }
+
+        function initLeaves() {
+            leaves.length = 0;
+            for (let i = 0; i < LEAF_COUNT; i++) {
+                leaves.push(new Leaf());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            leaves.forEach(leaf => {
+                leaf.update();
+                leaf.draw(ctx);
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initLeaves();
+        });
+
+        resizeCanvas();
+        initLeaves();
+        animate();
+
+    })();
+
+const container = document.getElementById("flowerArea");
+
+const areas = container.querySelectorAll("map area");
+
+let activePopup = null;
+
+let hideTimer = null;
+
+
+function showPopup(area, event) {
+
+    clearTimeout(hideTimer);
+
+    const number = area.id.replace("area", "");
+
+    const popup = document.getElementById("popup" + number);
+
+    if (!popup) return;
+
+    document.querySelectorAll(".info-popup").forEach(item => {
+        item.style.display = "none";
+    });
+
+    activePopup = popup;
+    popup.style.display = "block";
+
+    movePopup(event);
+}
+
+
+function movePopup(event) {
+
+    if (!activePopup) return;
+
+    const rect = container.getBoundingClientRect();
+
+    const mouseX = event.clientX - rect.left;
+    const mouseY = event.clientY - rect.top;
+
+    let left = mouseX - activePopup.offsetWidth / 2;
+
+    let top = mouseY - activePopup.offsetHeight - 20;
+
+    left = Math.max(
+        0,
+        Math.min(
+            left,
+            container.clientWidth - activePopup.offsetWidth
+        )
+    );
+
+    if (top < 0) {
+        top = mouseY + 20;
+    }
+
+    activePopup.style.left = left + "px";
+    activePopup.style.top = top + "px";
+}
+
+
+function hidePopup() {
+
+    hideTimer = setTimeout(() => {
+
+        if (activePopup) {
+            activePopup.style.display = "none";
+            activePopup = null;
+        }
+
+    }, 100);
+
+}
+
+
+areas.forEach(area => {
+
+    area.addEventListener("mouseenter", event => {
+        showPopup(area, event);
+    });
+
+    area.addEventListener("mousemove", event => {
+        movePopup(event);
+    });
+
+    area.addEventListener("mouseleave", hidePopup);
+
+});
+
+</script>
+
+</body>
+</html>

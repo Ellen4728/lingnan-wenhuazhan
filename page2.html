@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+   <meta charaet="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>匠心造物</title>
+
+   <style>
+                 *{
+                    margin:0;
+                    padding:0;
+                    box-sizing:border-box;
+                 }
+
+                 body{
+                      padding:0;
+                      background-color:#fff5f5;
+                      font-family:"Microsoft YaHei",sans-serif;
+                      color:#333;
+                      display:flex;
+                      flex-direction:column;
+                      min-height:100vh;
+                      overflow:auto;
+                 }
+
+                 .container{
+                      width:100%;
+                      margin:0;
+                      padding:2.5%;
+                 }
+
+header {
+position:relative;
+width:100%;
+top:0;
+height:auto;
+display:flex;
+justify-content:flex-start;
+margin:0;
+box-sizing:border-box;
+}
+
+header h1{
+font-size:5rem;
+text-align:left;
+letter-spacing:3px;
+margin:0;
+margin-left:80px;
+}
+
+.header-pink{
+position:absolute;
+top:14px;
+width:20px;
+height:90px;
+background-color:#C92735;
+margin-left:40px;
+}
+
+.introduction{
+position:relative;
+width:95%;
+height:auto;
+margin-left:0;
+margin-right:auto;
+padding:23px;
+box-sizing:border-box;
+}
+
+.introduction h2{
+position:relative;
+font-size:2rem;
+text-align:left;
+letter-spacing:3px;
+margin:0;
+margin-left:50px;
+z-index:2;
+}
+
+.introduction p{
+position:relative;
+font-size:1rem;
+text-align:left;
+letter-spacing:3px;
+margin:0;
+margin-left:50px;
+z-index:2;
+}
+
+.introduction-background{
+position:absolute;
+top:9%;
+width:1455px;
+height:220px;
+background-color:#F4B6A8;
+margin-left:30px;
+z-index:0;
+}
+
+.wu{
+position: relative;
+top:60px;
+height:auto;
+margin-left:80px;
+margin-bottom: 75px;
+width: 85%;
+}
+
+.char-wu {
+position: relative;
+width: 100%;
+min-height: 45px;
+margin-bottom: 20px;
+display: flex;
+align-items: center;
+padding: 5px 15px;
+z-index: 1;
+}
+
+.char-wu-backg {
+position: absolute;
+left: 0;
+top: 0;
+width: 125px;
+height: 100%;
+background-color: #F45A4B;
+border-radius: 3px;
+z-index: -1;
+}
+
+.char-wu h2 {
+margin: 0;
+font-size: 21px;
+font-weight: normal;
+color: #555;
+letter-spacing: 3px;
+}
+
+.char-wu1 {
+position: absolute;
+left: 0;
+top: 0;
+width: 85px;
+height: 350px;
+margin: 0;
+justify-content: center;
+background-color: #F9C3BC;
+}
+
+.char-wu1-backg {
+width: 100%;
+height: 100%;
+background-color: #F9C3BC;
+}
+
+.char-wu1 h2 {
+writing-mode: vertical-rl;
+letter-spacing: 8px;
+}
+
+.photos-wu1 {
+display: grid;
+grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+grid-template-rows:repeat(2,360px);
+gap: 20px;
+width: 100%;
+}
+
+.photo-intro-wu1 {
+position: relative;
+grid-column: 1;
+grid-row:1/3;
+padding: 15px;
+min-height: 0;
+display:flex;
+align-items:left;
+juestify-content:flex-start;
+z-index: 1;
+}
+
+.photo-intro-wu1-backg {
+position: absolute;
+inset: 0;
+background-color: #D3D3D3;
+z-index: -1;
+}
+
+.photo-intro-wu1 p {
+margin: 0;
+font-size: 15px;
+line-height: 1.8;
+}
+
+.photo-wu1-card {
+width: 100%;
+height: 360px;
+overflow: hidden;
+background-color: #F9C3BC;
+}
+
+.photo-wu1-card img {
+width: 100%;
+height: 100%;
+display: block;
+object-fit: cover;
+}
+
+.intro-wu2,
+.intro-wu3,
+.intro-wu5 {
+position: relative;
+width: 100%;
+height:150px;
+min-height: 90px;
+padding: 18px 22px;
+margin-bottom: 20px;
+z-index: 1;
+}
+
+.intro-wu2-backg,
+.intro-wu3-backg,
+.intro-wu5-backg {
+position: absolute;
+inset: 0;
+height:150px;
+background-color: #D3D3D3;
+z-index: -1;
+}
+
+.intro-wu2 p,
+.intro-wu3 p,
+.intro-wu5 p {
+margin: 0;
+font-size: 15px;
+line-height: 1.8;
+}
+
+.photos-wu2 {
+display: grid;
+grid-template-columns: repeat(5, minmax(0, 1fr));
+gap: 15px;
+}
+
+.photo-wu2-card {
+width: 100%;
+height: 360px;
+overflow: hidden;
+background-color: #F9C3BC;
+}
+
+.photo-wu2-card img {
+width: 100%;
+height: 100%;
+display: block;
+object-fit: cover;
+}
+
+.photos-wu3 {
+display: grid;
+grid-template-columns: 4fr 2fr;
+gap: 20px;
+}
+
+.photo-wu3-card1{
+position: relative;
+width: 100%;
+height: 400px;
+overflow: hidden;
+background-color: #F9C3BC;
+cursor: pointer;
+}
+
+.photo-wu3-card2 {
+position: relative;
+width: 100%;
+height: 400px;
+overflow: hidden;
+background-color: #F9C3BC;
+cursor: pointer;
+}
+
+.photo-wu3-card1 img,
+.photo-wu3-card2 img {
+display: block;
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.5s ease;
+}
+
+.photo-wu3-card1:hover img, .photo-wu3-card2:hover img,
+.photo-wu3-card1:focus img, .photo-wu3-card2:focus img {
+transform: scale(1.05);
+}
+
+.photo-wu3-description {
+position: absolute;
+left: 0;
+bottom: 0;
+width: 100%;
+height: 100%;
+padding: 25px;
+background: linear-gradient(
+to top,
+rgba(91, 35, 30, 0.94),
+rgba(91, 35, 30, 0.72),
+rgba(91, 35, 30, 0.25)
+);
+color: #FFFFFF;
+display: flex;
+flex-direction: column;
+justify-content: flex-start;
+transform: translateY(100%);
+transition: transform 0.45s ease;
+z-index: 2;
+}
+
+.photo-wu3-description h3 {
+font-size: 22px;
+margin: 0 0 12px 0;
+color: #FFFFFF;
+}
+
+.photo-wu3-description p {
+font-size: 15px;
+line-height: 1.9;
+margin: 0;
+}
+
+.photo-wu3-card1:hover .photo-wu3-description, .photo-wu3-card2:hover .photo-wu3-description,
+.photo-wu3-card1:focus .photo-wu3-description, .photo-wu3-card2:focus .photo-wu3-description {
+transform: translateY(0);
+}
+
+.photos-wu4 {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 20px;
+}
+
+.photo-wu4-card {
+width: 100%;
+height: 400px;
+overflow: hidden;
+background-color: #F9C3BC;
+}
+
+.photo-wu4-card img {
+width: 100%;
+height: 100%;
+display: block;
+object-fit: cover;
+transition: transform 0.4s ease;
+}
+
+.photo-wu4-card:hover img {
+transform: scale(1.05);
+}
+
+.photos-wu5 {
+display: grid;
+grid-template-columns: 4fr 2fr;
+gap: 20px;
+}
+
+.photo-wu5-card1,
+.photo-wu5-card2 {
+position: relative;
+width: 100%;
+height: 400px;
+overflow: hidden;
+background-color: #F9C3BC;
+cursor: pointer;
+}
+
+.photo-wu5-card1 img,
+.photo-wu5-card2 img {
+display: block;
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.5s ease;
+}
+
+.photo-wu5-card1:hover img, .photo-wu5-card2:hover img,
+.photo-wu5-card1:focus img, .photo-wu5-card2:focus img {
+transform: scale(1.05);
+}
+
+.photo-wu5-description {
+position: absolute;
+left: 0;
+bottom: 0;
+width: 100%;
+height: 100%;
+padding: 25px;
+background: linear-gradient(
+to top,
+rgba(91, 35, 30, 0.94),
+rgba(91, 35, 30, 0.72),
+rgba(91, 35, 30, 0.25)
+);
+color: #FFFFFF;
+display: flex;
+flex-direction: column;
+justify-content: center;
+transform: translateY(100%);
+transition: transform 0.45s ease;
+z-index: 2;
+}
+
+.photo-wu5-description h3 {
+font-size: 22px;
+margin: 0 0 12px 0;
+color: #FFFFFF;
+}
+
+.photo-wu5-description p {
+font-size: 15px;
+line-height: 1.9;
+margin: 0;
+}
+
+.photo-wu5-card1:hover .photo-wu5-description, .photo-wu5-card2:hover .photo-wu5-description,
+.photo-wu5-card1:focus .photo-wu5-description, .photo-wu5-card2:focus .photo-wu5-description {
+transform: translateY(0);
+}
+
+.photos-wu6 {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 20px;
+}
+
+.photo-wu6-card {
+width: 85%;
+height: 410px;
+overflow: hidden;
+margin-left:30px;
+background-color: #F9C3BC;
+}
+
+.photo-wu6-card img {
+display: block;
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.4s ease;
+}
+
+.photo-wu6-card:hover img {
+transform: scale(1.05);
+}
+
+.photos-wu7 {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 20px;
+}
+
+.photo-wu7-card {
+width: 85%;
+height: 410px;
+margin-left:30px;
+overflow: hidden;
+background-color: #F9C3BC;
+}
+
+.photo-wu7-card img {
+display: block;
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.4s ease;
+}
+
+.photo-wu7-card:hover img {
+    transform: scale(1.05);
+}
+
+.footer{
+width:100%;
+min-height:120px;
+background-color:#E66B70;
+display:flex;
+padding:48px;
+flex-direction:row;
+gap:60px;
+}
+
+.divider1{
+color:#FFFFFF;
+font-size:24px;
+margin-left:580px;
+}
+
+.divider2{
+color:#FFFFFF;
+font-size:24px;
+margin-left:200px;
+}
+
+.divider3{
+color:#FFFFFF;
+font-size:24px;
+}
+
+.footer-topics-1{
+position:absolute;
+weidth:100%;
+height:auto;
+margin-left:140px;
+}
+
+.footer-topics-1 a{
+color:#FFFFFF;
+font-size:24px;
+text-decoration:none;
+margin-left:70px;
+margin-right:70px;
+}
+
+.footer-topics-2{
+position:absolute;
+weidth:100%;
+height:auto;
+margin-left:665px;
+}
+
+.footer-topics-2 p{
+color:#F2B1AD;
+font-size:24px;
+text-decoration:none;
+}
+
+.footer-topics-3{
+position:absolute;
+weidth:100%;
+height:auto;
+margin-left:870px;
+}
+
+.footer-topics-3 a{
+color:#FFFFFF;
+font-size:24px;
+text-decoration:none;
+margin-left:70px;
+margin-right:70px;
+}
+
+@media screen and (max-width: 900px) {
+
+.photos {
+grid-template-columns: repeat(2, 1fr);
+column-gap: 15px;
+row-gap: 20px;
+}
+
+}
+
+@media screen and (max-width: 600px) {
+
+.photos {
+grid-template-columns: 1fr;
+}
+
+}
+
+   </style>
+
+</head>
+
+
+
+<body>
+
+  <div class="container">
+
+      <header>
+
+          <div class="header-pink">
+          </div>
+
+          <h1><i>匠心造物</i></h1>
+      </header>
+
+
+
+      <section class="introduction">
+         <h2>指尖乾坤，雕琢时光——岭南匠心造物</h2>
+         <p>岭南造物，是镌刻在时光里的指尖传奇，也是岭南人务实与极致追求的生动缩影。</p>
+         <p>这里既有广绣的“一针一线”。丝线细如发丝，色彩繁而不乱，绣娘指尖翻飞间，花鸟虫鱼的灵动跃然绢上；这里也有广彩的“一笔一画”。在洁白的瓷胎上，金彩相间，繁花似锦，尽显海上丝路带来的中西交融与繁华气象。走进岭南匠人的世界，你不能错过石湾陶的“一窑一火”。窑变万千的陶塑，将市井百态与奇思妙想揉捏成型，质朴而生动；端砚的“一刀一刻”，文人墨客的案头风雅在石纹中缓缓流淌；还有广式家具的榫卯精巧，不用一钉却能历经百年而不朽。岭南工匠从不闭门造车，他们敢为人先，将外来美学与传统技艺巧妙结合，将“实用”与“艺术”完美统一。在他们手中，器物不再是冰冷的摆设，而是带着手掌温度与生活气息的伴侣。每一道工序的背后，都是对时间的敬畏，对精度的执着。</p>
+    <p>本次数字展，我们利用高精度数字光影，放大这些匠心造物的细微纹理。邀您驻足，在光与影的交织中，读懂岭南工匠生生不息的坚守与创新，感受跨越千年的指尖温度。</p>
+
+ <div class="introduction-background">
+      </div>
+
+      </section>
+
+<section class="wu">
+
+<div class="char-wu">
+<h2>香云纱</h2>
+
+<div class="char-wu-backg">
+</div>
+
+</div>
+
+      <div class="photos-wu1">
+
+<div class="photo-intro-wu1">
+
+<div class="photo-intro-wu1-backg">
+</div>
+
+<p>香云纱，岭南人更爱叫它“响云纱”——穿着走动时纱面沙沙作响，像风穿过桑园。它以桑蚕丝为坯，用薯莨汁反复浸染，再覆上珠三角特有的河涌塘泥，经日晒而成。严格说，“香云纱”特指绞纱提花的“莨纱”，有镂空花纹；常见的“莨绸”为平纹，染整技艺相同，透气凉爽稍逊。
+
+它的根扎得很深：唐代已有薯莨染色记载，明代永乐年间广东莨纱已出口海外，清末民初珠三角年产莨纱绸一度达两百余万匹。顺德河网密布，桑基鱼塘提供蚕丝、薯莨与河泥，也给了晒莨所需的草地与日光。
+
+染整是一场安静的化学反应：薯莨单宁渗入丝纤维，河泥中的铁离子覆上去，绸面沉为乌黑，背面留住赭褐。过泥须在夜间，天亮前完成；晒莨交给白天的草地，浸、洒、封、煮几十次反复。最末“摊雾”，黄昏把晒硬的布摊回沾露草上，慢慢回软成“柔中带韧”。全程十余道大工序，约十五天，全凭手工。
+
+穿上身，它透气吸湿，出汗不粘，遇水快干，越穿越软，越旧越温润。正面乌黑油亮、反面哑光棕褐的“阴阳面”，加上不规则的莨斑泥痕，是手工留下的印记。2008年，香云纱染整技艺列入国家级非遗；2011年获批国家地理标志保护产品。顺德伦教至今仍是核心产区。它是穿在身上的岭南水土：河泥的沉、薯莨的涩、日头的烈、草露的润，都在丝缕间安静留着，等一阵风来，替它说出口。</p>
+</div>
+
+         <div class="photo-wu1-card" tabindex="0">
+           <img src="photo2-1.jpg" alt="图2-1">
+         </div>
+
+        <div class="photo-wu1-card" tabindex="0">
+          <img src="photo2-2.jpg" alt="图2-2">
+                    </div>
+
+        <div class="photo-wu1-card" tabindex="0">
+          <img src="photo2-3.jpg" alt="图2-3">
+                    </div>
+
+        <div class="photo-wu1-card" tabindex="0">
+          <img src="photo2-4.jpg" alt="图2-4">
+                   </div>
+
+        <div class="photo-wu1-card" tabindex="0">
+          <img src="photo2-5.jpg" alt="图2-5">
+                  </div>
+
+        <div class="photo-wu1-card" tabindex="0">
+          <img src="photo2-6.jpg" alt="图2-6">
+                   </div>
+
+        <div class="photo-wu1-card" tabindex="0">
+          <img src="photo2-7.jpg" alt="图2-7">
+                   </div>
+
+        <div class="photo-wu1-card" tabindex="0">
+          <img src="photo2-8.jpg" alt="图2-8">
+                  </div>
+
+</div>
+    </section>
+
+<section class="wu">
+
+<div class="char-wu">
+
+<div class="char-wu-backg">
+</div>
+
+<h2>岭南藤编</h2>
+</div>
+
+<div class="intro-wu2">
+
+<div class="intro-wu2-backg">
+</div>
+
+<p>岭南藤编技艺是岭南地区代表性传统手工艺，以广东佛山南海为核心，辐射广州、里水等地，绵延千余年。其历史可溯至唐代，南海藤器唐宋时曾为贡品；明清之际成行成市，大沥黄岐八乡以“藤乡”闻名，作坊与藤器行集群发展，奠定深厚产业根基。
+
+技艺上，岭南藤编以棕榈藤类茎干表皮与芯为原料，经蒸煮、漂色、防霉、消毒等十余道工序处理，方得柔韧防腐之材。编织以经纬两向的“挑”“压”为基本语汇，衍生十字编、人字编、六角编、螺旋编等技法；密编紧实严整，疏编疏朗成纹，线条纤巧，构图大方。成品涵盖藤席、藤家具、藤笪及藤织件，兼具实用与审美，以“会呼吸”、冬暖夏凉的自然品性融入岭南日常，寄寓大道至简、淡雅从容的生活观念。
+
+2012年，南海藤编入选广东省非物质文化遗产名录。面对塑料制品冲击与人才断层，该技艺正通过传习所、品牌化与设计创新寻求新生，延续从贡品到民器、从日用至艺术的文脉。</p>
+</div>
+
+<div class="photos-wu2">
+
+<div class="photo-wu2-card" tabindex="0">
+           <img src="photo2-9.jpg" alt="图2-9">
+         </div>
+
+        <div class="photo-wu2-card" tabindex="0">
+          <img src="photo2-10.jpg" alt="图2-10">
+                    </div>
+
+        <div class="photo-wu2-card" tabindex="0">
+          <img src="photo2-11.jpg" alt="图2-11">
+                    </div>
+
+        <div class="photo-wu2-card" tabindex="0">
+          <img src="photo2-12.jpg" alt="图2-12">
+                   </div>
+
+        <div class="photo-wu2-card" tabindex="0">
+          <img src="photo2-13.jpg" alt="图2-13">
+                  </div>
+
+</div>
+
+</section>
+
+<section class="wu">
+
+<div class="char-wu">
+
+<div class="char-wu-backg">
+</div>
+
+<h2>彩瓷</h2>
+</div>
+
+<div class="intro-wu3">
+
+<div class="intro-wu3-backg">
+</div>
+
+<p>广彩，以“广州织金彩瓷”（简称广彩）为核心代表，是岭南地区最具国际辨识度的釉上彩瓷艺术，距今已有三百余年历史。它萌芽于清康熙晚期，盛于乾隆、嘉庆年间，因广州一口通商而兴，最初多以景德镇白瓷为胎，由广州匠人施加彩绘后烘烧，是中国主要的外销瓷种之一。
+
+在技艺层面，广彩以“万缕金丝织白玉”著称，核心工序涵盖选瓷、设计、描线、填色、织金、封金斗彩与烧烘七大环节。织金是广彩的独创标识，匠人以乳金作地色，金线勾廓、分隔诸彩，营造出“堆金积玉”的雍容气象；烧烘则需精准控制在800℃左右，方能使诸色明亮艳丽。
+
+广彩的艺术风格以构图紧密、色彩浓艳、金碧辉煌为基调，题材兼及岭南佳果、花鸟草虫与中国古典故事，既承载着海上丝路的贸易记忆，也凝结着中西合璧的审美创造。2008年，广彩瓷烧制技艺列入第二批国家级非物质文化遗产名录。当下，这项古老技艺正通过社区传习、文创转化与公共教育，从外销名品走向当代生活，延续着岭南彩瓷开放兼容的文脉。</p>
+</div>
+
+<div class="photos-wu3">
+
+<div class="photo-wu3-card1" tabindex="0">
+           <img src="photo2-14.jpg" alt="图2-14">
+<div class="photo-wu3-description">
+                  <h3>广州织金彩瓷</h3>
+                  <p>广州织金彩瓷是清代在广州发展起来的特色釉上彩瓷。它以白瓷胎为底，用彩料描绘纹样，再经低温烘烤；特点是色彩浓艳、金碧辉煌，大量使用金线，纹饰繁复饱满，具有鲜明的岭南风格。
+ 它最初主要用于外销，远销海外，是中西文化交融的产物；如今也做成摆件、花瓶、茶具、瓷板画等工艺品，属于国家级非物质文化遗产。
+</p>
+              </div>
+         </div>
+
+        <div class="photo-wu3-card2" tabindex="0">
+          <img src="photo2-15.jpg" alt="图2-15">
+<div class="photo-wu3-description">
+                  <h3>清广彩开光人物纹双鹤耳瓶</h3>
+                  <p>双鹤耳描金，颈绘清装人物，颈中部绘折枝花条带纹一周，肩部贴塑四条蟠螭描金。瓶身设大小八个开光，内绘庭园人物图，开光外饰以疏朗的折枝花、蝴蝶和八宝纹，画面布局繁而不乱。
+
+</p>
+              </div>
+                    </div>
+
+</div>
+
+</section>
+
+<section class="wu">
+
+<div class="char-wu">
+
+<div class="char-wu-backg">
+</div>
+
+<h2>广东剪纸</h2>
+</div>
+
+<div class="photos-wu4">
+
+<div class="photo-wu4-card" tabindex="0">
+           <img src="photo2-16.jpg" alt="图2-16">
+         </div>
+
+        <div class="photo-wu4-card" tabindex="0">
+          <img src="photo2-17.jpg" alt="图2-17">
+                    </div>
+
+        <div class="photo-wu4-card" tabindex="0">
+          <img src="photo2-18.jpg" alt="图2-18">
+                    </div>
+
+        <div class="photo-wu4-card" tabindex="0">
+          <img src="photo2-19.jpg" alt="图2-19">
+                   </div>
+
+</div>
+
+</section>
+
+<section class="wu">
+
+<div class="char-wu">
+
+<div class="char-wu-backg">
+</div>
+
+<h2>漆</h2>
+</div>
+
+<div class="intro-wu5">
+
+<div class="intro-wu5-backg">
+</div>
+
+<p>广东漆器并非单一产地，而是以阳江、潮汕、广佛为核心的多元髹漆体系，是中国漆文化的重要支脉。其历史可溯至战国，肇庆松山出土青铜罍已见朱漆填色；秦汉随中原移民与海外贸易传入岭南；明清鼎盛，形成广佛、潮州、阳江三大中心，“广漆”“广器”远销欧洲，深刻影响西方审美。
+
+三大流派各擅胜场：阳江漆器以皮胎、纸胎、木胎日用器著称，漆皮箱防潮耐用，髹饰技艺为国家级非遗，田汉誉“阳江朱漆好，留得岭南春”；潮汕漆艺依附祠堂庙宇与民俗祭祀，金漆木雕髹漆贴金金碧辉煌，助推潮汕金漆木雕跻身中国四大木雕；广佛漆器依托广州通商地位，外销导向鲜明，是17—18世纪欧洲“中国热”中的抢手货。
+
+工艺上，广东漆器胎体多元，涵盖彩绘、描金、雕填、变涂、推光等技法，一件成器动辄数十道工序，推光需反复磨推上千遍。20世纪90年代后受替代品冲击，国营厂停产，技艺转入民间；如今阳江漆艺院、榕城漆艺传承人及年轻一代正推动大漆回归日常，让千年漆艺在岭南焕发新生。</p>
+</div>
+
+<div class="photos-wu5">
+
+<div class="photo-wu5-card1" tabindex="0">
+           <img src="photo2-20.jpg" alt="图2-20">
+<div class="photo-wu5-description">
+                  <h3>《山水图》屏风</h3>
+                  <p>金银晕化、铁笔勾勒是潮汕传统金漆画最突出的特点。这件作品的金银晕化技巧十分高超。先在山、石、墙壁上平涂薄漆，掌握好阴干“火候”，再以金粉或银粉为原料，使用棉花团和剪成各种形状的格纸片进行晕化，明暗变化层次丰富，立体感强。再用金漆画独特的“铁线描”刻画人物脸部、衣纹、头饰、袍服，铁笔刻透漆膜直至黑漆板上，使得金粉面上现出一道道黑线，纤细流畅，精细入微。整幅作品金、银、黑三色相映，古朴辉煌</p>
+              </div>
+         </div>
+
+        <div class="photo-wu5-card2" tabindex="0">
+          <img src="photo2-21.jpg" alt="图2-21">
+<div class="photo-wu5-description">
+                  <h3>《花木兰》挂屏</h3>
+                  <p>作者：陈成光(1916-2005年) 这件作品在晕化、渲染和“铁笔”刻画上颇有独到之处。如山体用“红金”晕化，颇似中国山水画的斧劈皴；山石则缀上“银”，使之具有明暗变化；松树枝干用“红金”、松针用“青金”；花木兰的战甲“红金”与“青金”混合；战马是清一色“银”，马头、腿、蹄却缀上“红金”，富有动感。工艺师以“铁笔”勾勒人物脸部、战甲纹饰、树干、战马等物象的线条时，借助线条的粗细长短和用笔的轻重缓急、虚实疏密进行刻画，还用大漆渗“乌烟”渲染，巧妙呈现“淡墨”效果，使画面真实生动，富有层次和立体感。</p>
+              </div>
+                    </div>
+
+</div>
+
+</section>
+
+<section class="wu">
+
+<div class="char-wu">
+
+<div class="char-wu-backg">
+</div>
+
+<h2>广绣</h2>
+</div>
+
+<div class="photos-wu6">
+
+<div class="photo-wu6-card" tabindex="0">
+           <img src="photo2-22.jpg" alt="图2-22">
+         </div>
+
+        <div class="photo-wu6-card" tabindex="0">
+          <img src="photo2-23.jpg" alt="图2-23">
+                    </div>
+
+        <div class="photo-wu6-card" tabindex="0">
+          <img src="photo2-24.jpg" alt="图2-24">
+                    </div>
+
+           </div>
+
+</section>
+
+<section class="wu">
+
+<div class="char-wu">
+
+<div class="char-wu-backg">
+</div>
+
+<h2>珐琅</h2>
+</div>
+
+<div class="photos-wu7">
+
+<div class="photo-wu7-card" tabindex="0">
+           <img src="photo2-25.jpg" alt="图2-25">
+         </div>
+
+        <div class="photo-wu7-card" tabindex="0">
+          <img src="photo2-26.jpg" alt="图2-26">
+                    </div>
+
+        <div class="photo-wu7-card" tabindex="0">
+          <img src="photo2-27.jpg" alt="图2-27">
+                    </div>
+
+           </div>
+
+</section>
+
+    </div>
+
+
+<footer class="footer">
+
+<div class="footer-topics-1">
+<a href="page0.html">首页</a>
+<span class="divider3">|</span>
+<a href="page1.html">烟火气韵</a>
+</div>
+
+<span class="divider1">|</span>
+
+<div class="footer-topics-2">
+<p>匠心造物</p>
+</div>
+
+<span class="divider2">|</span>
+
+<div class="footer-topics-3">
+
+<a href="page3.html">南国红豆</a>
+<span class="divider3">|</span>
+<a href="page4.html">居与城</a>
+</div>
+
+</footer>
+
+</body>
+</html>
